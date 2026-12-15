@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Prototype website for a fictional private medical practice.">
+<title>Corriveen Private Medicine (prototype)</title>
+<style>
+:root{--paper:#e9edee;--panel:#f6f8f8;--ink:#15232b;--soft:#4a5a62;--line:#bcc7ca;--deep:#123540;--accent:#a3472d;--pale:#c9dadd;
+--display:Optima,Candara,"Gill Sans","Noto Sans",sans-serif;--body:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 var(--body)}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1:focus{outline:none}
+.wrap{max-width:1120px;margin:auto;padding:0 28px}
+.notice{background:var(--ink);color:#fff;font-size:.875rem;text-align:center;padding:8px 20px}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-top:22px;padding-bottom:22px}
+.brand{font:1.4rem var(--display);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;font-size:1rem}
+nav a:hover,nav a[aria-current]{border-color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,5.6vw,4.2rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:18px}
+h3{font-size:1.25rem;margin-bottom:6px}
+p{margin:0 0 1em;max-width:62ch}
+.lead{font-size:1.2rem;color:var(--soft);margin-top:22px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:14px 24px;font:600 1rem var(--body);text-decoration:none;cursor:pointer;border-radius:3px}
+.btn:hover{background:#863720}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero .lead{color:var(--pale)}
+.homes{display:grid;grid-template-columns:repeat(8,1fr);gap:14px 12px}
+.homes svg{width:100%;fill:none;stroke:#7fa0a8;stroke-width:1.6}
+.homes svg.you{stroke:#fff;fill:var(--accent)}
+figure{margin:0}figcaption{margin-top:20px;color:var(--pale);font-size:.95rem}
+.page-top{padding-top:72px;padding-bottom:40px}
+section.block{padding:64px 0}
+section.block+section.block{border-top:1px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.rows>div{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:24px 0;border-top:1px solid var(--line)}
+.rows p{margin:0}
+.fee{background:var(--panel);padding:36px;border-left:5px solid var(--accent)}
+.fee strong{display:block;font:500 2.6rem/1.1 var(--display);margin-bottom:8px}
+ul{margin:0;padding-left:1.15em}li{margin-bottom:10px}
+.tag{display:inline-block;background:var(--pale);padding:4px 10px;font-size:.9rem;margin-bottom:20px}
+form{background:var(--panel);padding:32px}
+label{display:block;font-weight:600;margin-bottom:6px}
+select{width:100%;font:1rem var(--body);padding:12px;margin-bottom:20px;border:1px solid #6d7d84;border-radius:3px;background:#fff;color:var(--ink)}
+.done{margin:20px 0 0;padding:16px;background:var(--pale)}
+.urgent{border:2px solid var(--accent);padding:18px 22px;margin-bottom:28px}
+.urgent p{margin:0}
+details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0}
+.cta{background:var(--pale)}.cta .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-top:44px;padding-bottom:44px}
+.cta h2{margin:0}
+footer{background:var(--ink);color:#d5dfe1;font-size:.95rem}footer .wrap{padding-top:36px;padding-bottom:36px}footer p:last-child{margin:0}
+.js .page:not(.on){display:none}
+@media(max-width:800px){.hero .wrap,.two,.three{grid-template-columns:1fr;gap:40px}.hero .wrap{padding-top:56px;padding-bottom:56px}.rows>div{grid-template-columns:1fr;gap:6px}.page-top{padding-top:48px}section.block{padding:48px 0}nav{gap:0 18px}.wrap{padding-left:20px;padding-right:20px}}
+table{width:100%;border-collapse:collapse;background:var(--panel);margin-top:28px}caption{text-align:left;color:var(--soft);padding-bottom:10px}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}thead th{background:var(--pale)}tbody th{font-weight:500}
+@media(max-width:800px){th,td{padding:12px 8px;font-size:.92rem}}
+.chat-open{position:fixed;right:20px;bottom:20px;z-index:5;background:var(--deep);border:2px solid #fff;border-radius:28px}
+.chat-open:hover{background:var(--ink)}
+.chat{position:fixed;right:20px;bottom:20px;z-index:6;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--deep);box-shadow:0 10px 36px #15232b55;border-radius:6px;overflow:hidden}
+.chat[hidden],.chat-open[hidden]{display:none}
+.chat-head{background:var(--deep);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.chat-head h2{font-size:1.15rem;margin:0}.chat-head button{background:none;border:1px solid var(--pale);color:#fff;padding:6px 12px;font:.9rem var(--body);cursor:pointer;border-radius:3px}
+.chat-head button:focus-visible{outline-color:#fff}
+.chat-note{background:var(--pale);font-size:.85rem;line-height:1.45;padding:10px 16px;margin:0;max-width:none}
+.log{flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:.96rem;line-height:1.5}
+.log p{margin:0;padding:10px 14px;border-radius:6px;max-width:88%;overflow-wrap:anywhere}
+.bot{background:var(--paper);align-self:flex-start}.you-said{background:var(--deep);color:#fff;align-self:flex-end}
+.picks{display:flex;flex-wrap:wrap;gap:8px}.picks button{background:#fff;border:1px solid var(--deep);color:var(--deep);padding:7px 12px;font:.9rem var(--body);border-radius:16px;cursor:pointer}.picks button:hover{background:var(--pale)}
+.chat form{display:flex;gap:8px;padding:12px;background:var(--panel);border-top:1px solid var(--line)}
+.chat input{flex:1;min-width:0;font:1rem var(--body);padding:10px;border:1px solid #6d7d84;border-radius:3px}.chat form .btn{padding:10px 16px}
+.chat input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+footer .wrap{padding-bottom:96px!important}
+.year{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:28px 0 20px}
+.year li{border-top:3px solid var(--deep);padding:18px 18px 0 0;position:relative;margin:0}.year li:before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+.year b{font-size:.92rem;color:var(--soft)}.year h3{margin:4px 0}.year p{font-size:.98rem;line-height:1.5}.small{color:var(--soft);font-size:.95rem}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;margin-bottom:6px;padding:0}.pick{font-weight:400;margin:0;padding:6px 0}.pick input{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--accent)}
+[id="access"],[id="after-hours"]{scroll-margin-top:12px}
+nav{gap:4px 20px}nav a{white-space:nowrap}
+@media(max-width:800px){.year{grid-template-columns:1fr;border-left:3px solid var(--deep);margin-left:8px}.year li{border:0;padding:0 0 22px 24px}.year li:before{left:-9px;top:5px}}
+</style>
+</head>
+<body>
+<div class="notice">Prototype: fictional practice, not a medical provider</div>
+<header><div class="wrap">
+<a class="brand" href="#home">Corriveen Private Medicine</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#membership">Membership</a><a href="#services">Services</a><a href="#travel">Travel</a><a href="#family-office">Family offices</a><a href="#doctor">Our doctor</a><a href="#contact">Contact</a><a href="#portal">Member login</a></nav>
+</div></header>
+
+<main>
+<div class="page" id="home" data-title="Home">
+<div class="hero"><div class="wrap">
+<div><h1 tabindex="-1">One doctor for forty households</h1>
+<p class="lead">Private medical care for families with several homes, full calendars, and good reason to value discretion.</p>
+<a class="btn" href="#contact">Request an introductory call</a></div>
+<figure><div class="homes" id="homes" role="img" aria-label="Forty small house outlines, one highlighted"></div>
+<figcaption>The practice is limited to forty households. Yours would be one of them.</figcaption></figure>
+</div></div>
+<section class="block"><div class="wrap three">
+<div><h3>A doctor who knows you</h3><p>You call Dr. Marrack, not a switchboard. She knows your history, your family, and how you like to be told things.</p></div>
+<div><h3>Care wherever you are</h3><p>Visits at the practice, at home, or by video, with local doctors arranged when you travel.</p></div>
+<div><h3>Discretion by design</h3><p>You decide who may speak for you, from a spouse to a chief of staff, and exactly what they may be told.</p></div>
+</div></section>
+<section class="block" id="access"><div class="wrap"><h2>You decide who sees what</h2><p>Each adult controls their own record. Access can be changed or removed at any time, and members can see who has viewed their information.</p>
+<table><caption>Sample settings for one member</caption><thead><tr><th scope="col">Can they...</th><th scope="col">Spouse</th><th scope="col">Assistant</th><th scope="col">Family office</th></tr></thead><tbody>
+<tr><th scope="row">Arrange visits</th><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">See travel plans</th><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">View invoices</th><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Read health record</th><td>Yes</td><td>No</td><td>No</td></tr>
+</tbody></table></div></section>
+<section class="block"><div class="wrap two">
+<div><h2>Wealth can make healthcare more complicated</h2></div>
+<div><p>A specialist in one city, records in another, and an assistant chasing appointments between them. Each doctor sees a part, and nobody holds the whole picture.</p><p>Dr. Marrack does. She keeps one record, leads one plan, and stays involved when other specialists are needed.</p><p><a href="#doctor">Meet Dr. Marrack</a></p></div>
+</div></section>
+<section class="block"><div class="wrap two"><div><h2>Who answers at 2 am?</h2></div><div><p>Dr. Marrack does. When she is away, Dr. Ellery does, and you will already have met him.</p><p><a href="#after-hours">How after-hours care works</a></p></div></div></section>
+</div>
+
+<div class="page" id="membership" data-title="Membership">
+<div class="wrap page-top"><h1 tabindex="-1">One membership for the household</h1><p class="lead">A single annual fee covers Dr. Marrack's time and the coordination around your care.</p></div>
+<section class="block"><div class="wrap two">
+<div class="fee"><strong>$85,000 a year</strong><p>Sample figure for this prototype. Covers up to four adults in one household.</p><a class="btn" href="#contact">Request an introductory call</a></div>
+<div><h2>One fee, few surprises</h2><p>The fee covers Dr. Marrack's own care and the coordination around it, however often you call. Other providers bill separately, and the lists below show which is which.</p></div>
+</div></section>
+<section class="block"><div class="wrap"><h2>Your first year</h2><ol class="year">
+<li><b>Week 1</b><h3>Private call</h3><p>Decide whether the practice suits you, then meet Dr. Marrack.</p></li>
+<li><b>Weeks 2 to 4</b><h3>Records</h3><p>With your permission, past records become one history.</p></li>
+<li><b>Month 2</b><h3>Physical</h3><p>An unhurried examination for each adult.</p></li>
+<li><b>Month 3</b><h3>Care plan</h3><p>A written plan, and a meeting with Dr. Ellery.</p></li>
+<li><b>Months 4 to 11</b><h3>Follow-up</h3><p>Regular check-ins, plus care whenever you need it.</p></li>
+<li><b>Month 12</b><h3>Review</h3><p>What changed, what worked, and what comes next.</p></li>
+</ol><p class="small">Sample timeline. Urgent needs never wait for the schedule.</p></div></section>
+<section class="block"><div class="wrap two">
+<div><h2>Included</h2><ul><li>Direct phone access to a doctor, day or night</li><li>Same-day or next-day visits</li><li>An extended annual physical for each adult</li><li>Home visits within the local area</li><li>Planning before travel and support during it</li><li>Coordination with specialists</li></ul></div>
+<div><h2>Billed separately</h2><ul><li>Hospital care and emergency services</li><li>Specialist fees</li><li>Laboratory tests and imaging</li><li>Medication</li><li>Visits outside the local area</li><li>Medical evacuation and transport</li></ul></div>
+</div></section>
+<section class="block"><div class="wrap two"><div><h2>Insurance</h2></div><div><p>Membership is not health insurance and does not replace it. Members keep their own coverage for hospitals, specialists, tests, and medication.</p></div></div></section>
+</div>
+
+<div class="page" id="services" data-title="Services">
+<div class="wrap page-top"><h1 tabindex="-1">Everyday care, closely coordinated</h1><p class="lead">Primary care for adults, arranged around where you live, work, and travel.</p></div>
+<section class="block"><div class="wrap rows">
+<div><h3>Annual physical</h3><p>An unhurried examination and a conversation about what has changed, followed by a written plan.</p></div>
+<div><h3>Preventive care</h3><p>Screening and vaccinations based on your age, history, and current medical guidance. Tests are recommended only when they are useful.</p></div>
+<div><h3>Prompt visits</h3><p>Same-day or next-day appointments at the practice, at home, or by video.</p></div>
+<div><h3>Travel and multiple homes</h3><p>Advice before you leave, a health summary to carry, and introductions to doctors near each residence. <a href="#travel">How travel support works</a></p></div>
+<div><h3>Specialist coordination</h3><p>Dr. Marrack identifies suitable specialists, shares the relevant history, and goes through the findings with you.</p></div>
+<div><h3>Working with your office</h3><p>Your assistant or family office can handle scheduling and billing without seeing medical details. <a href="#family-office">For family offices</a></p></div>
+</div></section>
+</div>
+
+<div class="page" id="travel" data-title="Travel">
+<div class="wrap page-top"><h1 tabindex="-1">Your doctor travels with you, by phone</h1><p class="lead">One plan for the trip, and one number to call, wherever you are.</p></div>
+<section class="block"><div class="wrap three">
+<div><h2>Before</h2><ul><li>Review of your route, activities, and health needs</li><li>Vaccination advice and prescriptions, when appropriate</li><li>A health summary to carry</li><li>Names of doctors and hospitals near each stop</li></ul></div>
+<div><h2>During</h2><ul><li>Phone or video access, day or night</li><li>Introductions to a local doctor if you need to be seen</li><li>Dr. Marrack speaks with the treating doctor, with your permission</li></ul></div>
+<div><h2>After</h2><ul><li>Records from any care you received</li><li>A follow-up call or visit</li><li>Your plan updated with anything new</li></ul></div>
+</div></section>
+<section class="block"><div class="wrap two"><div><h2>In an emergency abroad</h2></div><div><ol><li><strong>Call the local emergency number first.</strong> It may not be 911.</li><li>Call the practice once help is on the way.</li><li>Dr. Marrack or Dr. Ellery shares your history with the hospital and keeps the people you have chosen informed.</li></ol><p style="margin-top:20px">Medical evacuation is not part of membership. The practice can help you choose separate cover before you leave.</p></div></div></section>
+<section class="block"><div class="wrap two"><div><h2>Several homes</h2></div><div><p>For each residence, the practice keeps a short plan: a local doctor, the nearest suitable hospital, a pharmacy, and who holds the keys. Your household staff can have the practical details without the medical ones.</p></div></div></section>
+</div>
+
+<div class="page" id="family-office" data-title="Family offices">
+<div class="wrap page-top"><h1 tabindex="-1">Arrange care without carrying the medical details</h1><p class="lead">For family offices, chiefs of staff, and assistants acting on a client's behalf.</p><a class="btn" href="#contact" data-route="client">Inquire for a client</a></div>
+<section class="block"><div class="wrap two">
+<div><h2>What your office can do</h2><ul><li>Arrange and move appointments</li><li>Share travel dates and residence details</li><li>Receive one annual invoice for the household</li><li>Use one named contact at the practice</li></ul></div>
+<div><h2>What stays with the client</h2><ul><li>Medical records and test results</li><li>The reason for any visit</li><li>Decisions about care</li><li>The choice to share more, or to stop sharing</li></ul></div>
+</div></section>
+<section class="block"><div class="wrap rows">
+<div><h3>First inquiry</h3><p>You can ask about the practice without naming your client.</p></div>
+<div><h3>Client's permission</h3><p>Each adult confirms, in writing, who may act for them and what those people may be told.</p></div>
+<div><h3>Confidentiality agreement</h3><p>The practice can sign one before the first meeting, alongside the privacy duties doctors already have.</p></div>
+<div><h3>When roles change</h3><p>Tell the practice when someone leaves your office, and their access is removed.</p></div>
+</div></section>
+</div>
+
+<div class="page" id="doctor" data-title="Our doctor">
+<div class="wrap page-top"><span class="tag">Fictional doctor and credentials</span><h1 tabindex="-1">Dr. Isolde Marrack</h1><p class="lead">Family physician and founder of Corriveen Private Medicine.</p></div>
+<section class="block"><div class="wrap two">
+<div><h2>"I would rather know forty families well than four thousand by chart."</h2></div>
+<div><p>Dr. Marrack spent eighteen years in family medicine before opening a practice small enough to know every member personally.</p><p>She is direct, unhurried, and comfortable saying when a test or treatment isn't needed. When another doctor's skill is called for, she makes the introduction and stays involved.</p></div>
+</div></section>
+<section class="block"><div class="wrap rows">
+<div><h3>Specialty</h3><p>Family medicine, adults only</p></div>
+<div><h3>Training</h3><p>Sample medical school and residency (to be supplied)</p></div>
+<div><h3>Certification</h3><p>Sample board certification (to be supplied)</p></div>
+</div></section>
+<section class="block" id="after-hours"><div class="wrap"><h2>Who answers, and when</h2><div class="rows">
+<div><h3>Weekdays</h3><p>Dr. Marrack or the practice, 8:30 am to 5:00 pm.</p></div>
+<div><h3>Nights, weekends, and holidays</h3><p>Dr. Marrack, on the same direct number.</p></div>
+<div><h3>When Dr. Marrack is away</h3><p>Dr. Tobin Ellery, the practice's backup doctor. Members meet him in their first year, and he can see their record and care plan. He is also fictional.</p></div>
+<div><h3>In an emergency</h3><p>Call 911 first, or the local emergency number if you are abroad. Then call the practice.</p></div>
+</div></div></section>
+</div>
+
+<div class="page" id="contact" data-title="Contact">
+<div class="wrap page-top"><h1 tabindex="-1">Request an introductory call</h1><p class="lead">A private conversation, with no commitment to join.</p></div>
+<section class="block"><div class="wrap">
+<div class="urgent"><p><strong>In a medical emergency, call 911.</strong> This website is a prototype and cannot help with medical needs.</p></div>
+<div class="two">
+<form id="call"><p>This sample form sends and stores nothing, so it doesn't ask for your name, contact details, or health information.</p>
+<fieldset><legend>Who are you inquiring for?</legend><label class="pick"><input type="radio" name="route" value="home" checked> My household</label><label class="pick"><input type="radio" name="route" value="client"> On behalf of a client</label></fieldset>
+<div id="forHome"><label for="who">Who is the care for?</label><select id="who"><option>Me</option><option>Me and my partner</option><option>Several adults in my family</option><option>A parent</option></select></div>
+<div id="forClient" hidden><label for="role">Your role</label><select id="role"><option>Family office</option><option>Chief of staff</option><option>Assistant</option><option>Other adviser</option></select><p>Please don't name your client. This first call is only about the practice.</p></div>
+<label for="topic">What matters most?</label><select id="topic"><option>Quick access to a doctor</option><option>Privacy</option><option>Travel and several homes</option><option>Coordinating specialists</option></select>
+<label for="when">Best time for a call</label><select id="when"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+<button class="btn">Request a call</button><div role="status" id="status"></div></form>
+<div><h2>The practice</h2><p>100 Sample Lane<br>Northern California (fictional address)</p><p>(555) 555-0142 (sample number)</p><p>Monday to Friday, 8:30 am to 5:00 pm<br>Members can call a doctor day or night.</p></div>
+</div></div></section>
+<section class="block"><div class="wrap"><h2>Common questions</h2>
+<details><summary>Can my assistant or family office arrange this?</summary><p>Yes. You choose what they can arrange and whether they may receive any medical information.</p></details>
+<details><summary>Will you sign a confidentiality agreement?</summary><p>In this fictional practice, yes. It would sit alongside the privacy duties every doctor already has.</p></details>
+<details><summary>Do you care for children?</summary><p>No. The practice is for adults and can help coordinate with your pediatrician.</p></details>
+<details><summary>What happens when all forty places are taken?</summary><p>New households join a waiting list.</p></details>
+</div></section>
+</div>
+
+<div class="page" id="portal" data-title="Member login">
+<div class="wrap page-top"><span class="tag">Preview only: there is no login in this prototype</span><h1 tabindex="-1">Your care, in one private place</h1><p class="lead">What members, and the people they choose, could do after signing in.</p></div>
+<section class="block"><div class="wrap rows">
+<div><h3>Arrange a visit</h3><p>Choose the practice, home, or video, and change or cancel a booking.</p></div>
+<div><h3>Message Dr. Marrack</h3><p>Ask a non-urgent question, share a document, and read her reply.</p></div>
+<div><h3>See your health record</h3><p>Read visit notes, test results with Dr. Marrack's explanation, and your care plan.</p></div>
+<div><h3>Manage medication</h3><p>See your current list and request a refill for Dr. Marrack to review.</p></div>
+<div><h3>Prepare for travel</h3><p>Share your dates and destinations, download a health summary, and find your local doctor's details.</p></div>
+<div><h3>Follow specialist care</h3><p>See referrals, upcoming appointments, and what happens next.</p></div>
+<div><h3>Handle membership and billing</h3><p>View invoices, renewal dates, and household details.</p></div>
+</div></section>
+<section class="block"><div class="wrap two"><div><h2>Access, on your terms</h2></div><div><p>Each adult chooses what a spouse, assistant, or family office may see or do. Changes take effect at any time.</p><p><a href="#access">See a sample of the settings</a></p></div></div></section>
+<section class="block"><div class="wrap"><div class="urgent"><p><strong>In a medical emergency, call 911.</strong> A member area is never the right place for urgent messages.</p></div><a class="btn" href="#membership">See what membership includes</a></div></section>
+</div>
+</main>
+
+<div class="cta" id="cta"><div class="wrap"><h2>Start with a private conversation</h2><a class="btn" href="#contact">Request an introductory call</a></div></div>
+<footer><div class="wrap"><p>Corriveen Private Medicine is an invented practice. The doctors, fees, and contact details are fictional.</p><p>Built as a learning project. Nothing here is medical advice.</p></div></footer>
+
+<button class="btn chat-open" id="chatOpen" aria-expanded="false" aria-controls="chat">Ask a question</button>
+<section class="chat" id="chat" aria-labelledby="chatTitle" hidden>
+<div class="chat-head"><h2 id="chatTitle">Practice assistant</h2><button type="button" id="chatClose">Close</button></div>
+<p class="chat-note">Scripted demo, not a person or a doctor. Please don't enter personal or health details. <strong>In an emergency, call 911.</strong></p>
+<div class="log" id="log" role="log" tabindex="0" aria-label="Conversation"></div>
+<form id="ask"><input id="q" aria-label="Your question" placeholder="Ask about membership" maxlength="200" autocomplete="off"><button class="btn">Send</button></form>
+</section>
+
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('homes').innerHTML=Array.from({length:40},(_,i)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(i===20?' class="you"':'')+'><path d="M3 11 12 3l9 8v10H3z"/></svg>').join('');
+const pages=[...document.querySelectorAll('.page')];
+function show(first){
+  const target=document.getElementById(location.hash.slice(1)),page=(target&&target.closest('.page'))||pages[0];
+  pages.forEach(p=>p.classList.toggle('on',p===page));
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+page.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.getElementById('cta').hidden=page.id==='contact'||page.id==='portal';
+  document.getElementById('cta').style.display=document.getElementById('cta').hidden?'none':'';
+  document.title=page.dataset.title+' | Corriveen Private Medicine (prototype)';
+  if(first!==true)page.querySelector('h1').focus({preventScroll:true});
+  if(target&&target!==page)target.scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',show);show(true);
+function route(){const c=document.querySelector('[name=route]:checked').value==='client';document.getElementById('forClient').hidden=!c;document.getElementById('forHome').hidden=c}
+document.querySelectorAll('[name=route]').forEach(x=>x.addEventListener('change',route));
+document.querySelectorAll('[data-route]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[name=route][value=client]').checked=true;route()}));
+document.getElementById('call').addEventListener('submit',e=>{e.preventDefault();document.getElementById('status').innerHTML='<p class="done">This is where a visitor would see their confirmation. Nothing was sent or saved.</p>'});
+
+/* Scripted assistant: answers are matched here in the browser. Nothing is sent or saved. */
+(()=>{
+const $=id=>document.getElementById(id),log=$('log');
+const topics=[
+ ['What does it cost?',/\b(cost|costs|price|prices|pricing|fees?|how much|charge|charges|expensive|pay|\$)/i,"The sample fee is $85,000 a year for up to four adults in one household. Hospital care, specialists, tests, and medication are billed separately.",'membership','See membership'],
+ ['What is included?',/\b(includ\w*|benefits?|offer|offers|services?|what do (i|we) get|physical|home visits?)/i,"Membership includes direct phone access to Dr. Marrack, same-day or next-day visits, an extended annual physical for each adult, local home visits, travel planning, and specialist coordination.",'services','See services'],
+ ['How is my privacy protected?',/\b(priva\w*|confidential\w*|discre\w*|nda|secret|records?|who (can )?sees?)/i,"Each adult decides who may speak for them and what that person may be told. For example, an assistant could arrange visits without seeing a health record.",'access','See who sees what'],
+ ['Can my family office arrange this?',/\b(family office|assistant|chief of staff|on behalf|my client)/i,"Yes. An assistant or family office can handle scheduling and billing. You choose whether they may receive any medical information.",'family-office','For family offices'],
+ ['What happens when I travel?',/\b(travel\w*|trip|trips|abroad|overseas|homes|residences?|yacht|jet)\b/i,"Dr. Marrack can advise before you leave, prepare a health summary to carry, introduce you to doctors near each residence, and stay reachable by phone. Medical evacuation is not included.",'travel','See travel support'],
+ ['Do I still need insurance?',/\b(insur\w*|medicare|coverage)/i,"Membership is separate from health insurance and does not replace it, so members keep their own coverage. This prototype does not say which insurance or Medicare plans a real practice would accept.",'membership','See membership'],
+ ['Who is the doctor?',/\b(doctor|marrack|qualif\w*|credential\w*|training|who are you)/i,"Dr. Isolde Marrack is a family physician with eighteen years in family medicine. She and her credentials are fictional, created for this prototype.",'doctor','Meet the doctor'],
+ ['Do you care for children?',/\b(child\w*|kids?|sons?|daughters?|pediatric\w*|teen\w*)/i,"The practice cares for adults only, and can help coordinate with your pediatrician.",'services','See services'],
+ ['Who answers at night?',/\b(nights?|after.?hours|overnight|weekends?|holidays?|2 ?am|24.?7|backup|covers?|covering|away|vacation|ellery)\b/i,"Dr. Marrack answers on the same direct number, day or night. When she is away, the backup doctor, Dr. Ellery, answers. Both are fictional. In an emergency, call 911 first.",'after-hours','See after-hours care'],
+ ['When are you open?',/\b(hours?|open|opening|where|address|location)\b/i,"The practice is open Monday to Friday, 8:30 am to 5:00 pm. Members can call a doctor day or night. The Northern California address is fictional.",'contact','Go to contact'],
+ ['How do I join?',/\b(join\w*|sign up|start|appointment|book\w*|call|speak|talk|human|person|wait\w*|places?|spaces?)\b/i,"It starts with a private introductory call, with no commitment. The practice is limited to forty households, then new households join a waiting list.",'contact','Request a call']
+];
+const medical=/\b(pains?|chest|breath\w*|bleed\w*|stroke|heart attack|unconscious|overdose|suicid\w*|kill|die|dying|emergency|urgent|symptoms?|fever|sick|ill|dizzy|hurts?|hurting|rash|cough\w*|infection|allerg\w*|diagnos\w*|medications?|medicines?|dose|dosage|pills?|drugs?|prescri\w*|cancer|diabet\w*|pregnan\w*|blood pressure|treat\w*|cure|911)\b/i;
+function say(text,cls){const p=document.createElement('p');p.className=cls;p.textContent=text;log.append(p);return p}
+function picks(list){const d=document.createElement('div');d.className='picks';list.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t[0];b.onclick=()=>{$('q').focus({preventScroll:true});answer(t[0],t)};d.append(b)});log.append(d)}
+function answer(q,t){
+  log.querySelectorAll('.picks').forEach(e=>e.remove());
+  say(q,'you-said');
+  if(!t&&medical.test(q)){say("I can't help with symptoms, medication, or medical advice. If this could be an emergency, call 911 now. Otherwise, please contact your own doctor.",'bot')}
+  else{
+    t=t||topics.map(x=>[x,(q.match(new RegExp(x[1].source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0];
+    if(t){const p=say(t[2]+' ','bot'),a=document.createElement('a');a.href='#'+t[3];a.textContent=t[4];a.onclick=()=>{if(innerWidth<=800)toggle(false)};p.append(a);picks(topics.filter(x=>x!==t&&(x===topics[topics.length-1]||x===topics[0]||x===topics[2])))}
+    else{say("I only have answers to a few common questions. Try one of these:",'bot');picks(topics.slice(0,5))}
+  }
+  log.scrollTop=log.scrollHeight;
+}
+function toggle(open){$('chat').hidden=!open;$('chatOpen').hidden=open;$('chatOpen').setAttribute('aria-expanded',open)}
+$('chatOpen').onclick=()=>{toggle(true);if(!log.children.length){say("Hello. I can answer common questions about this fictional practice. What would you like to know?",'bot');picks(topics.slice(0,5))}$('q').focus()};
+$('chatClose').onclick=()=>{toggle(false);$('chatOpen').focus()};
+$('chat').addEventListener('keydown',e=>{if(e.key==='Escape')$('chatClose').click()});
+$('ask').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q){$('q').value='';answer(q)}});
+})();
+</script>
+</body>
+</html>
