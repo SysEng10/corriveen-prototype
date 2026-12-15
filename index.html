@@ -84,6 +84,9 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;margin-bottom
 [id="access"],[id="after-hours"]{scroll-margin-top:12px}
 nav{gap:4px 20px}nav a{white-space:nowrap}
 @media(max-width:800px){.year{grid-template-columns:1fr;border-left:3px solid var(--deep);margin-left:8px}.year li{border:0;padding:0 0 22px 24px}.year li:before{left:-9px;top:5px}}
+.film{position:relative;aspect-ratio:16/9;background:var(--deep);display:grid;place-items:center;overflow:hidden}
+.film video{width:100%;height:100%;display:block;object-fit:cover}.film-tag{position:absolute;left:12px;top:12px;background:#15232bd9;color:#fff;font-size:.8rem;line-height:1.3;padding:5px 9px;pointer-events:none}
+.film p{color:#fff;padding:20px;margin:0;text-align:center}
 </style>
 </head>
 <body>
@@ -106,6 +109,12 @@ nav{gap:4px 20px}nav a{white-space:nowrap}
 <div><h3>A doctor who knows you</h3><p>You call Dr. Marrack, not a switchboard. He knows your history, your family, and how you like to be told things.</p></div>
 <div><h3>Care wherever you are</h3><p>Visits at the practice, at home, or by video, with local doctors arranged when you travel.</p></div>
 <div><h3>Discretion by design</h3><p>You decide who may speak for you, from a spouse to a chief of staff, and exactly what they may be told.</p></div>
+</div></section>
+<section class="block" id="welcome"><div class="wrap two">
+<div><div class="film" id="film"><button class="btn" type="button" id="play">Play Clare's welcome</button><span class="film-tag">Fictional practice, AI-generated presenter</span></div></div>
+<div><h2>A welcome from Clare</h2><p>A 15-second introduction to the practice.</p>
+<details><summary>Read the words</summary><p>Hello, and welcome to Corriveen Private Medicine. I'm Clare, the practice nurse. We're a deliberately small practice: one doctor, Dr. Julian Marrack, caring for no more than forty households.</p></details>
+<p class="small" style="margin-top:16px">Clare is not a real person. Her image and voice were made with AI. The video loads from OpenArt when you press play.</p></div>
 </div></section>
 <section class="block" id="access"><div class="wrap"><h2>You decide who sees what</h2><p>Each adult controls their own record. Access can be changed or removed at any time, and members can see who has viewed their information.</p>
 <table><caption>Sample settings for one member</caption><thead><tr><th scope="col">Can they...</th><th scope="col">Spouse</th><th scope="col">Assistant</th><th scope="col">Family office</th></tr></thead><tbody>
@@ -261,6 +270,13 @@ function show(first){
   if(first!==true)page.querySelector('h1').focus({preventScroll:true});
   if(target&&target!==page)target.scrollIntoView();else scrollTo(0,0);
 }
+const clip='https://cdn.openart.ai/openart-ai/production/2026-12/create-video/JJUxF2zSMetGgalP1FRT/job_a896e446f246bb5a89b83dc9cd86bb04_1797361375110_99866336.mp4';
+document.getElementById('play').addEventListener('click',e=>{
+  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=clip;v.setAttribute('aria-label',"Clare's welcome video");
+  v.onerror=()=>{const p=document.createElement('p');p.textContent="The video can't be loaded right now. You can read the words instead.";v.replaceWith(p)};
+  e.target.replaceWith(v);v.focus();const q=v.play();if(q)q.catch(()=>{});
+});
+addEventListener('hashchange',()=>{const v=document.querySelector('#film video');if(v)v.pause()});
 addEventListener('hashchange',show);show(true);
 function route(){const c=document.querySelector('[name=route]:checked').value==='client';document.getElementById('forClient').hidden=!c;document.getElementById('forHome').hidden=c}
 document.querySelectorAll('[name=route]').forEach(x=>x.addEventListener('change',route));
